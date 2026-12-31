@@ -1,0 +1,75 @@
+{
+ "half": "dev",
+ "as guessed": {
+  "pairs": 130,
+  "ran": 130,
+  "difference shown": {
+   "one plain database": 91,
+   "400 plain databases": 94,
+   "400 with the queries' values": 130,
+   "400 that obey the layout, no values": 92,
+   "querytwin": 129
+  },
+  "difference shown, same number of columns": {
+   "one plain database": 40,
+   "400 plain databases": 43,
+   "400 with the queries' values": 79,
+   "400 that obey the layout, no values": 41,
+   "querytwin": 78
+  },
+  "ran, same number of columns": 79,
+  "shown by any way": 130,
+  "median rows in example": 1,
+  "largest example": 3,
+  "median seconds": 0.015
+ },
+ "same values": {
+  "pairs": 49,
+  "ran": 49,
+  "difference shown": {
+   "one plain database": 22,
+   "400 plain databases": 24,
+   "400 with the queries' values": 49,
+   "400 that obey the layout, no values": 23,
+   "querytwin": 49
+  },
+  "difference shown, same number of columns": {
+   "one plain database": 3,
+   "400 plain databases": 5,
+   "400 with the queries' values": 30,
+   "400 that obey the layout, no values": 4,
+   "querytwin": 30
+  },
+  "ran, same number of columns": 30,
+  "shown by any way": 49,
+  "median rows in example": 1,
+  "largest example": 11,
+  "median seconds": 0.015
+ },
+ "rewrite": {
+  "pairs": 196,
+  "ran": 173,
+  "difference shown": {
+   "one plain database": 5,
+   "400 plain databases": 10,
+   "400 with the queries' values": 11,
+   "400 that obey the layout, no values": 1,
+   "querytwin": 1
+  },
+  "difference shown, same number of columns": {
+   "one plain database": 5,
+   "400 plain databases": 10,
+   "400 with the queries' values": 11,
+   "400 that obey the layout, no values": 1,
+   "querytwin": 1
+  },
+  "ran, same number of columns": 173,
+  "shown by any way": 11,
+  "median rows in example": 1,
+  "largest example": 1,
+  "median seconds": 0.214,
+  "left out": {
+   "plan step not covered": 172
+  }
+ }
+}
