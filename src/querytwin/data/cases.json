@@ -1,0 +1,17 @@
+[
+ {"title": "Customers who never ordered", "layout": "shop.sql", "why": "One order has no customer. NOT IN then compares with NULL, is never true, and the whole list goes empty.",
+  "first": "SELECT name FROM customers\nWHERE id NOT IN (SELECT customer_id FROM orders)",
+  "second": "SELECT name FROM customers c\nWHERE NOT EXISTS (SELECT 1 FROM orders o\n                  WHERE o.customer_id = c.id)"},
+ {"title": "Total sales", "layout": "shop.sql", "why": "An order paid in two parts appears twice after the join, so its total is counted twice.",
+  "first": "SELECT SUM(o.total) FROM orders o\nWHERE EXISTS (SELECT 1 FROM payments p\n              WHERE p.order_id = o.id)",
+  "second": "SELECT SUM(o.total) FROM orders o\nJOIN payments p ON p.order_id = o.id"},
+ {"title": "Orders since the first of March", "layout": "shop.sql", "why": "The two queries part ways on one day only. The tool tries the dates written in the queries and the days beside them.",
+  "first": "SELECT COUNT(*) FROM orders\nWHERE ordered_on > '2026-03-01'",
+  "second": "SELECT COUNT(*) FROM orders\nWHERE ordered_on >= '2026-03-01'"},
+ {"title": "A rewrite recorded in a real project's tests", "layout": "calcite.sql", "source": "calcite", "why": "The rewrite loses rows from the second copy of the table that found no partner. All the columns it checks are empty for such a row, so its filter throws the row away.",
+  "first": "SELECT * FROM emp e1\nFULL JOIN emp e2\n  ON e1.sal = e2.sal AND e1.mgr IS NULL",
+  "second": "SELECT * FROM emp e1\nLEFT JOIN emp e2\n  ON e1.sal = e2.sal AND e1.mgr IS NULL\nUNION ALL\nSELECT * FROM emp e1\nRIGHT JOIN emp e2\n  ON e1.sal = e2.sal AND e1.mgr IS NULL\nWHERE e1.sal <> e2.sal OR e1.mgr IS NOT NULL"},
+ {"title": "Customers with an order", "layout": "shop.sql", "why": "These look different, and no small database could tell them apart. That is a good sign, not a proof.",
+  "first": "SELECT id FROM customers\nWHERE id IN (SELECT customer_id FROM orders)",
+  "second": "SELECT DISTINCT c.id FROM customers c\nJOIN orders o ON o.customer_id = c.id"}
+]
